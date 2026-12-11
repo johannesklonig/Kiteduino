@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiteduino · Board Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- Header -------------------------------------------------------------->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">KITEDUINO</span>
+        <span class="mono dim">/ BOARD DASHBOARD</span>
+      </div>
+      <div class="top-actions">
+        <span id="linkPill" class="pill mono"><i></i><span>BOARD OFFLINE</span></span>
+        <button id="btnFlash" class="btn">⤒ Flash firmware</button>
+        <button id="btnDemo" class="btn">Demo mode</button>
+        <button id="btnConnect" class="btn primary">Connect</button>
+      </div>
+    </header>
+
+    <div id="toast" class="toast">Plug the Kiteduino in over USB-C and press Connect.</div>
+    <div id="notice" class="notice" hidden></div>
+
+    <main class="grid">
+      <!-- 01 / MEET THE BOARD --------------------------------------------->
+      <section class="panel board-panel">
+        <div class="panel-head mono">
+          <span>01 / MEET THE BOARD</span>
+          <span>ESP32-C3 · USB-C</span>
+        </div>
+        <div class="mono dim small sub-head">REV.03 / YOUR LIGHT ALARM</div>
+
+        <div class="board-wrap">
+          <div class="board" id="board">
+            <img src="assets/board.png" alt="Kiteduino v3 PCB render" draggable="false">
+            <!-- hotspots are added by app.js -->
+          </div>
+        </div>
+        <div class="mono dim small hint">SELECT A PART TO EXPLORE ↗</div>
+
+        <div class="status-row mono">
+          <span><i class="dot" id="liveDot"></i> <span id="liveText">Not connected</span></span>
+          <span id="uptime">UP –</span>
+        </div>
+        <div class="port-grid" id="portGrid"></div>
+      </section>
+
+      <!-- 02 / TRY SOMETHING ---------------------------------------------->
+      <section class="panel try-panel">
+        <div class="panel-head mono">
+          <span>02 / TRY SOMETHING</span>
+          <button id="btnStop" class="btn tiny stop">■ Stop outputs</button>
+        </div>
+        <div id="tryBody" class="try-body"></div>
+        <div class="try-foot">
+          <span id="checkState" class="mono small">Ready for your visual check</span>
+          <button id="btnWorking" class="btn tiny working">✓ Mark as working</button>
+        </div>
+      </section>
+
+      <!-- 03 / THE CHECKLIST ---------------------------------------------->
+      <section class="panel checklist-panel">
+        <div class="panel-head mono">
+          <span>03 / THE CHECKLIST <b id="checkCount" class="count">0/9</b></span>
+          <button id="btnResetChecklist" class="btn-link small">Reset checklist</button>
+        </div>
+        <div class="checklist" id="checklist"></div>
+      </section>
+    </main>
+
+    <!-- Footer -------------------------------------------------------------->
+    <details class="activity">
+      <summary>Connection details &amp; activity</summary>
+      <div class="activity-body">
+        <div class="mono small dim" id="connInfo">No board connected.</div>
+        <pre id="log" class="log"></pre>
+        <form id="rawForm" class="raw">
+          <input id="rawInput" class="mono" placeholder="raw command, e.g.  led fill 255 0 0 30   ·   alarm 6 45   ·   i2c scan" autocomplete="off">
+          <button class="btn">Send</button>
+        </form>
+      </div>
+    </details>
+
+    <footer class="foot mono small">
+      <span>KITEDUINO / WAKE UP WITH LIGHT.</span>
+      <span class="dim">2026.12-dashboard-1 · USB powers the board. You bring the idea.</span>
+    </footer>
+  </div>
+
+  <!-- Flash dialog -->
+  <dialog id="flashDialog" class="dialog">
+    <form method="dialog" class="dialog-inner">
+      <div class="panel-head mono"><span>FLASH FIRMWARE</span><button class="btn-link" value="cancel">✕</button></div>
+      <h2>Put the dashboard firmware on your board</h2>
+      <p class="small">Flashes a <b>merged .bin</b> (bootloader + partitions + app, written at 0x0) straight from the browser via esptool-js.
+        Use the bundled build or choose your own <span class="mono">*.ino.merged.bin</span> from the Arduino IDE (<i>Sketch → Export Compiled Binary</i>).</p>
+      <div class="flash-choice">
+        <label class="radio"><input type="radio" name="src" value="bundled" checked> Bundled: <span class="mono" id="bundledName">firmware/kiteduino-dashboard.merged.bin</span></label>
+        <label class="radio"><input type="radio" name="src" value="file"> My own file: <input type="file" id="flashFile" accept=".bin"></label>
+      </div>
+      <label class="check small"><input type="checkbox" id="eraseAll"> Erase the whole flash first (also deletes saved alarm settings)</label>
+      <div class="progress"><div id="flashBar"></div></div>
+      <pre id="flashLog" class="log small-log"></pre>
+      <div class="dialog-actions">
+        <span class="small dim">If the port doesn't show up: hold BOOT, tap RESET, release BOOT.</span>
+        <button type="button" id="btnStartFlash" class="btn primary">Start flashing ↗</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
